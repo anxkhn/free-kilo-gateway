@@ -83,17 +83,16 @@ cat ~/.config/opencode/opencode.json | grep -A 50 "kilogateway"
 | Model | Context | Output | Features |
 |-------|---------|--------|----------|
 | **Auto Free** | 256K | 32K | Text only |
+| **ScaleDown: Toolcall (free)** | 1000K | 900K | Text only |
 | **Baidu: ERNIE-5.5-Flash-Preview (free)** | 1024K | 921K | Text only |
 | **LiquidAI: LFM3-1.7B (free)** | 262K | 8K | Text only |
-| **Particle AI: Particle-1 (free)** | 1048K | 943K | Vision support |
 | **Recursive: Flint (free)** | 262K | 235K | Text only |
 | **NVIDIA: Nemotron 3.5 Super VL (free)** | 1000K | 131K | Vision support |
 | **NVIDIA: Nemotron 3.5 Lightning (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Ultra (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Nano Omni (free)** | 256K | 65K | Vision support |
 | **OpenRouter Free Models Router** | 200K | - | Vision support |
-| **Reflection: Beam 1.0 (Free)** | 1048K | 131K | Text only |
-*Last updated: December 1, 2026*
+*Last updated: December 2, 2026*
 ---
 
 ## Updating Models
