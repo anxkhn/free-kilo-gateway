@@ -2,78 +2,73 @@
 
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Add free Kilo Gateway models to OpenCode configuration** — Run a single command to patch your global OpenCode config with the latest free models from Kilo Gateway at no cost.
+Add free Kilo Gateway models to your OpenCode v2 configuration with a single command. No API key required.
 
 ## What You Get
 
-- **100% Free Models** — Z.AI GLM 5, Giga Potato, CoreThink, and more
-- **Auto-Updating** — Run anytime to get the latest free models
-- **Zero Configuration** — Automatically updates your global OpenCode config
-- **Large Context Windows** — Models with up to 256K context
-- **Vision Support** — Select models with multimodal capabilities
+- **Free models**: NVIDIA Nemotron 3 Ultra (550B MoE), Meta Muse Ember 1.1, Recursive Flint 1.1, Nemotron 3.5 Super VL, and more.
+- **Native OpenCode v2 config**: Uses the built-in keyless `@opencode/ai/providers/openai-compatible` provider (`providers.kilogateway`) and supports `opencode.jsonc` comments and trailing commas. Pass `--v1` for legacy OpenCode v1 configs.
+- **Fast parallel health checks**: Verifies each free model directly against `https://api.kilo.ai/api/gateway/chat/completions` before writing, drops broken or tool-only endpoints, and cleans out stale models.
+- **Large context and vision**: Up to 1M context window and multimodal inputs on supported models.
 
 ---
 
 ## Installation
 
-### For Humans
+### Option A: Let an agent do it
 
-**Option A: Let an LLM do it**
-
-Paste this into any LLM agent (Claude Code, OpenCode, Cursor, etc.):
+Paste this into OpenCode or any coding agent:
 
 ```
-Clone https://github.com/anxkhn/free-kilo-gateway.git, run node patch.js to add free Kilo Gateway models to ~/.config/opencode/opencode.json, and follow the usage examples in README.md
+Clone https://github.com/anxkhn/free-kilo-gateway.git, run node patch.js to add free Kilo Gateway models to ~/.config/opencode/opencode.jsonc, and verify one model with opencode run.
 ```
 
-**Option B: Manual setup**
+### Option B: Manual setup
 
-1. **Clone this repository**
+1. Clone this repository:
 
 ```bash
 git clone https://github.com/anxkhn/free-kilo-gateway.git
 cd free-kilo-gateway
 ```
 
-2. **Patch your OpenCode config**
+2. Patch your global OpenCode config:
 
 ```bash
 node patch.js
 ```
 
 This will:
-- Fetch latest free models from Kilo Gateway API
-- Update `~/.config/opencode/opencode.json` with Kilo Gateway provider
-- Add all available free models
-- Automatically test each model and remove any that don't work
-- Preserve all your existing configuration
+- Fetch the latest free models from the Kilo Gateway API
+- Run parallel health checks against each free model
+- Update `~/.config/opencode/opencode.jsonc` (or `opencode.json` if present) with `providers.kilogateway`
+- Remove stale models from previous runs while preserving the rest of your config
 
-### Health Checks
-
-The patcher automatically tests each model after adding it to ensure it works:
-
-- **Validation**: Each model is tested with a simple query ("what is 2+2")
-- **Automatic Removal**: Models that fail validation (no response, wrong answer, or errors) are removed from the config
-- **Login Handling**: Models requiring authentication you don't have will be caught and removed
-
-**Skip health checks** if needed:
+### Options
 
 ```bash
+# Skip live health checks
+node patch.js --skip-healthcheck
+# or
 SKIP_HEALTHCHECK=1 node patch.js
+
+# Target a specific config file
+node patch.js --config ~/.config/opencode/opencode.jsonc
+
+# Write legacy OpenCode v1 schema (provider / npm / options)
+node patch.js --v1
 ```
 
 ---
 
 ## Usage
 
-After patching, use free models with OpenCode. Run `node patch.js` first to see available models:
+After patching, restart OpenCode (or use `--standalone` from the CLI) and run any model under `kilogateway/`:
 
 ```bash
-# Use any free model
-opencode run "your prompt" --model=kilogateway/z-ai-glm-5-free
-
-# Check available models
-cat ~/.config/opencode/opencode.json | grep -A 50 "kilogateway"
+opencode run "your prompt" --model=kilogateway/nvidia-nemotron-3-ultra-550b-a55b-free
+opencode run "your prompt" --model=kilogateway/meta-muse-ember-1.1-free
+opencode run "your prompt" --model=kilogateway/kilo-auto-free
 ```
 
 ---
@@ -91,86 +86,32 @@ cat ~/.config/opencode/opencode.json | grep -A 50 "kilogateway"
 | **NVIDIA: Nemotron 3 Ultra (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Nano Omni (free)** | 256K | 65K | Vision support |
 | **OpenRouter Free Models Router** | 200K | - | Vision support |
-*Last updated: December 12, 2026*
+*Last updated: December 13, 2026*
 ---
 
 ## Updating Models
 
-Models may change over time. To get the latest free models:
+Free models rotate over time. Run `node patch.js` anytime to refresh `providers.kilogateway`:
 
 ```bash
 cd free-kilo-gateway
 node patch.js
 ```
 
-Run this command anytime to refresh your free model list.
-
----
-
-## Configuration
-
-This patcher updates your **global** OpenCode config at:
-`~/.config/opencode/opencode.json`
-
-This means the free models will be available in **all** your projects.
-
-### Manual Configuration
-
-If you prefer to configure manually, run `node patch.js` and copy the generated provider configuration from `~/.config/opencode/opencode.json`.
-
-The Kilo Gateway provider will be added with all available free models automatically.
-
 ---
 
 ## Troubleshooting
 
-### "Config file not found"
+### Models do not appear in OpenCode
 
-The patcher will create a new config file for you automatically.
+Restart OpenCode (or `opencode service restart`) after running `node patch.js` so the running TUI/server reloads `~/.config/opencode/opencode.jsonc`. For one-off CLI tests, pass `--standalone`.
 
-### Models don't appear in OpenCode
+### Health check skips a model
 
-Check that your `~/.config/opencode/opencode.json` was updated:
-
-```bash
-cat ~/.config/opencode/opencode.json | grep kilogateway
-```
-
-You should see the kilogateway provider configuration.
-
-### Can't see all free models
-
-Some models may be temporarily unavailable. Run `node patch.js` again to get the latest list.
-
-### Health check failures
-
-If a model fails health checks, it is automatically removed. This is expected behavior for models that:
-- Require authentication you don't have
-- Are temporarily unavailable
-- Have pricing changes that make them non-free
-
-Check the console output during patching to see which models were tested and removed.
-
-### Skip health checks
-
-If you want to disable model validation:
-
-```bash
-SKIP_HEALTHCHECK=1 node patch.js
-```
-
-This will add all free models without testing them first.
+Models that time out, return errors, or cannot answer basic chat prompts (such as constrained tool-only models like `scaledown/toolcall:free`) are skipped automatically. Run with `--skip-healthcheck` if you want every listed free model added anyway.
 
 ---
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-## Related Projects
-
-- [OpenCode](https://opencode.ai) — The AI-powered CLI
-- [Kilo Gateway](https://kilo.ai) — AI model gateway with free tier
-- [opencode-antigravity-auth](https://github.com/NoeFabris/opencode-antigravity-auth) — Google Antigravity OAuth plugin
+MIT License. See [LICENSE](LICENSE) for details.
