@@ -82,11 +82,13 @@ opencode run "your prompt" --model=kilogateway/kilo-auto-free
 | **Recursive: Flint 1.1 (free)** | 262K | 235K | Text only |
 | **ScaleDown: Toolcall (free)** | 1000K | 900K | Text only |
 | **NVIDIA: Nemotron 3.5 Super VL (free)** | 1000K | 131K | Vision support |
+| **Z.ai: GLM 5.3 (free)** | 1048K | 943K | Text only |
 | **NVIDIA: Nemotron 3.5 Lightning (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Ultra (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Nano Omni (free)** | 256K | 65K | Vision support |
 | **OpenRouter Free Models Router** | 200K | - | Vision support |
-*Last updated: December 13, 2026*
+| **Upstage: Solar Mini 4.5 (free)** | 524K | 131K | Text only |
+*Last updated: December 14, 2026*
 ---
 
 ## Updating Models
