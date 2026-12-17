@@ -88,7 +88,7 @@ opencode run "your prompt" --model=kilogateway/kilo-auto-free
 | **NVIDIA: Nemotron 3 Ultra (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Nano Omni (free)** | 256K | 65K | Vision support |
 | **OpenRouter Free Models Router** | 200K | - | Vision support |
-*Last updated: December 16, 2026*
+*Last updated: December 17, 2026*
 ---
 
 ## Updating Models
