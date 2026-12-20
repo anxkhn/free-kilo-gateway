@@ -79,6 +79,7 @@ opencode run "your prompt" --model=kilogateway/kilo-auto-free
 |-------|---------|--------|----------|
 | **Auto Free** | 256K | 32K | Text only |
 | **Upstage: Solar Mini 4.5 (free)** | 524K | 131K | Text only |
+| **Prime Intellect: INTELLECT-4 (free)** | 1048K | 131K | Text only |
 | **ScaleDown: Toolcall Fast (free)** | 100K | 90K | Text only |
 | **Recursive: Flint Latest (free)** | 262K | 235K | Text only |
 | **Recursive: Flint 1.1 (free)** | 262K | 235K | Text only |
@@ -89,7 +90,7 @@ opencode run "your prompt" --model=kilogateway/kilo-auto-free
 | **NVIDIA: Nemotron 3 Ultra (free)** | 1000K | 65K | Text only |
 | **NVIDIA: Nemotron 3 Nano Omni (free)** | 256K | 65K | Vision support |
 | **OpenRouter Free Models Router** | 200K | - | Vision support |
-*Last updated: December 19, 2026*
+*Last updated: December 20, 2026*
 ---
 
 ## Updating Models
